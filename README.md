@@ -2,7 +2,7 @@
 
 역 발차 벨을 역별 발차 멜로디로 바꾸고, 게임 안 설정에서 **과거(2004년) / 현재(2026년)** 멜로디를 고를 수 있게 하는 비공식 패치 제작 도구입니다.
 
-*Unofficial tool that builds a departure melody patch for the Switch version, with a past/current switch in the sound settings. It contains no game files and no audio: you need your own game dump and your own melody recordings.*
+*Unofficial tool that builds a departure melody patch for the Switch version, with a past/current switch in the sound settings. It contains no game files and no audio: you need your own game dump and your own melody recordings. Build from a base-game (no update) dump; the resulting patch was confirmed working on a real console with game version 1.1.1.*
 
 > **이 저장소에는 게임 파일과 멜로디 음원이 없습니다.** 저작권 때문에 완성된 패치는 배포하지 않습니다. 본인이 소유한 게임의 덤프와 직접 준비한 음원으로 각자 만들어야 합니다. 음원이 든 결과물을 다른 사람에게 공유하지 마세요.
 
@@ -13,10 +13,20 @@
 - 역 발차 멜로디에만 적용. 안내 방송, 음성, 효과음은 그대로
 - 한쪽 시대의 음원만 있는 역은 설정과 상관없이 그 곡을 재생. 둘 다 없으면 원래 벨
 
+## 지원 버전
+
+| 게임 버전 | 패치 만들기 (덤프) | 실기에서 사용 |
+|---|---|---|
+| 업데이트 없음 | 가능 | 가능 |
+| **1.1.1** (`v131072`) | 불가 | **작동 확인** |
+| 1.1.0, 1.1.1보다 새로운 버전 | 불가 | 확인 안 됨 |
+
+패치는 **업데이트 없는 버전의 덤프**로 만들고, 완성된 파일을 그대로 1.1.1에 넣습니다. 1.1.1용으로 따로 만들 필요는 없습니다. 게임 버전은 HOME 메뉴에서 게임을 고르고 `+` 버튼을 누르면 보입니다.
+
 ## 필요한 것
 
-- `電車でＧＯ！！ はしろう山手線` 일본판, Title ID `0100BC501355A000`, 업데이트 없는 버전. 다른 버전이면 도구가 멈춥니다.
-- 직접 덤프한 게임의 `romfs` 폴더
+- `電車でＧＯ！！ はしろう山手線` 일본판, Title ID `0100BC501355A000`. 실기 버전은 위의 표를 확인하세요.
+- 직접 덤프한 게임의 `romfs` 폴더. 업데이트를 적용하지 않은 본편이어야 하며, 다르면 도구가 멈춥니다. nxdumptool을 쓴다면 RomFS를 뽑을 때 업데이트를 선택하지 않습니다.
 - Atmosphère를 쓰는 Switch
 - Windows 10/11 (PowerShell 5.1 기본 포함)
 - [VGAudio](https://github.com/Thealexbarney/VGAudio/releases)의 `VGAudioCli.exe`
@@ -76,7 +86,8 @@ pak 이름은 바꾸지 마세요. 이름의 청크 번호가 맞지 않으면 �
 | 일부 역만 원래 벨 | 빌드할 때 `missing melodies` 경고가 있었는지 |
 | 맨 윗줄이 `設定` 그대로 | pak이 읽히지 않음. 위 두 파일을 다시 복사 |
 | 과거/현재를 바꿔도 같은 소리 | 야마노테선 역에서 확인. 다른 노선은 대부분 한 곡뿐 |
-| `different game version` | 지원하지 않는 버전의 덤프 |
+| `different game version` | 업데이트가 적용된 덤프. 업데이트 없이 다시 덤프 |
+| 게임을 업데이트한 뒤 이상 | 지원 버전 표 확인. 두 파일을 지우면 원래 상태 |
 
 ## 주의
 
