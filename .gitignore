@@ -1,0 +1,6 @@
+*.wav
+*.hca
+*.acb
+*.pak
+*.exe
+out/
